@@ -306,7 +306,7 @@ function sb(t,light){const c=light?'#fff':'#000';const cls=light?'w':'k';
 // ===== 汎用コンポーネント =====
 function black(){return `<div class="full nosb" style="background:#000"></div>`}
 function lockScr(o){// o:{tm,dt,ntfs:[{app,ic,col,t,b,when}],bg(photo html)}
- const n=(o.ntfs||[]).map((x,i)=>`<div class="ntf ${x.anim?'slidein':''}" style="top:${(DEV==='android'?318:300)+i*96}px"><div class="ap" style="background:${x.col}">${x.ic}</div><div style="flex:1;min-width:0"><div class="hd"><span>${x.app}</span><span>${x.when||'今'}</span></div><div class="tt">${x.t}</div><div class="bd">${x.b}</div></div></div>`).join('');
+ const n=(o.ntfs||[]).map((x,i)=>`<div class="ntf ${x.anim?'slidein arrive':''}" style="top:${(DEV==='android'?318:300)+i*96}px"><div class="ap" style="background:${x.col}">${x.ic}</div><div style="flex:1;min-width:0"><div class="hd"><span>${x.app}</span><span>${x.when||'今'}</span></div><div class="tt">${x.t}</div><div class="bd">${x.b}</div></div></div>`).join('');
  return `<div class="full lock">${o.bg||''}${o.bg?'<div class="full" style="background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(0,0,0,.25))"></div>':''}${sb(o.tm,1)}
  <div class="clk">${DEV==='android'?`<div class="tm">${o.tm}</div><div class="dt">${o.dt}</div>`:`<div class="dt">${o.dt}</div><div class="tm">${o.tm}</div>`}</div>${n}
  <div class="lockbtm"><span>${ic('flash',24,'#fff')}</span><span>${ic('camera',24,'#fff')}</span></div></div>`}
@@ -332,7 +332,7 @@ function contactCard(name,tel,tm,press){return `<div class="full cont">${sb(tm,0
 function chatScr(o){// o:{tm,name,msgs:[{me,t,time,read,anim,link}],inp,caret,kbd,date}
  const m=(o.msgs||[]).map(x=>{if(x.sep)return `<div class="dsep">${x.sep}</div>`;
   const body=x.link?`<div class="lnk ${x.anim?'bub pop':''}" style="padding:0">${photo(x.link.key,x.link.label,'height:120px')}<div class="lt">${x.link.title}</div><div class="ld">${x.link.dom}</div></div>`:`<div class="bub ${x.anim?'pop':''}">${x.t}</div>`;
-  return `<div class="mrow ${x.me?'me':'th'}">${x.me?'':av(o.name,34)}${body}<div class="meta">${x.me&&x.read?x.read+'<br>':''}${x.time||''}</div></div>`}).join('');
+  return `<div class="mrow ${x.me?'me':'th'} ${x.anim&&!x.me?'arrive':''}">${x.me?'':av(o.name,34)}${body}<div class="meta">${x.me&&x.read?x.read+'<br>':''}${x.time||''}</div></div>`}).join('');
  const inp=o.inp?`<div class="f">${o.inp}${o.caret?'<span class="caret"></span>':''}</div>`:`<div class="f ph0">${o.caret?'<span class="caret" style="margin:0 2px 0 -2px"></span>':''}メッセージを入力</div>`;
  const K=[['g','→'],['','あ'],['','か'],['','さ'],['bs',ic('back',18)],['g',ic('undo',18)],['','た'],['','な'],['','は'],['g','空白'],['g','ABC'],['','ま'],['','や'],['','ら'],['b','改行'],['g',ic('globe',18)],['','゛゜'],['','わ'],['','、。?!']];
  const kb=o.kbd?`<div class="kbd" style="grid-template-columns:1fr 1.25fr 1.25fr 1.25fr 1fr;grid-auto-rows:50px;gap:7px 6px;height:auto;padding:8px 6px 10px">${K.map(k=>`<span ${k[0]==='bs'?'data-k="bs"':''} class="${k[0]==='g'||k[0]==='b'||k[0]==='bs'?'g':''}" style="${k[0]==='b'?'grid-row:span 2;background:#2b7cff;color:#fff':''}">${k[1]}</span>`).join('')}</div>`:'';
@@ -501,7 +501,7 @@ const SCREENS=[
  <div class="pact" style="padding:10px 28px;margin:0;border-bottom:.5px solid #e6e9ec">${['comment','repost','heart','bookmark','share'].map(n=>ic(n,22)).join('')}</div>${replies}</div></div>${tsBottom()}${sb('12:40',0)}</div>`}},
 {id:'G08',s:'S35',who:'澪PC',device:'pc',t:'凪の仕事予定表（翌月・女優業多め、時々学校）',steps:1,r:s=>desk(win(120,70,1680,960,'カレンダー',pcCal(YR,11,PC11,'桐島凪 予定表（仮）<br>11月')),'21:30',{app:'カレンダー',date:'10月29日(木)'})},
 {id:'G09',s:'S35',who:'澪PC',device:'pc',t:'新着メール→開く→返信入力→送信→削除「メールを削除しました」',steps:6,typing:{step:2,el:'#cbody',text:T.g09reply,press:1},r:s=>{const quote='> '+T.wadaBody.split('\n').slice(0,4).join('\n> ');
- if(s===0)return desk(win(120,70,1680,960,'カレンダー',pcCal(YR,11,PC11,'桐島凪 予定表（仮）<br>11月'))+`<div class="pntf">${ic('mail',30,'#2b6cf0')}<div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>メール</span><span>今</span></div><b style="font-size:16px">和田</b><div style="font-size:15px;font-weight:600">${WADA.subj}</div><div style="font-size:14px;color:#444;line-height:1.5">${WADA.prev}</div></div></div>`,'21:31',{app:'カレンダー',date:'10月29日(木)'});
+ if(s===0)return desk(win(120,70,1680,960,'カレンダー',pcCal(YR,11,PC11,'桐島凪 予定表（仮）<br>11月'))+`<div class="pntf arrive">${ic('mail',30,'#2b6cf0')}<div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>メール</span><span>今</span></div><b style="font-size:16px">和田</b><div style="font-size:15px;font-weight:600">${WADA.subj}</div><div style="font-size:14px;color:#444;line-height:1.5">${WADA.prev}</div></div></div>`,'21:31',{app:'カレンダー',date:'10月29日(木)'});
  const list=[Object.assign({},WADA,{unread:s===1?0:0,sel:s<5})].concat(MAILS_BASE);
  if(s===1)return desk(win(160,60,1600,980,'メール',mailApp({unread:'',list,read:Object.assign({to:'桐島澪',addr:'wada.office@example.jp',time:'21:31',from:'和田'},WADA,{body:T.wadaBody})})),'21:32',{app:'メール',date:'10月29日(木)'});
  if(s===2||s===3)return desk(win(160,60,1600,980,'メール',mailApp({list,compose:{title:'返信',to:'和田',subj:'Re: '+WADA.subj,body:s===2?T.g09reply.slice(0,9):T.g09reply,caret:1,quote,press:s===3}})),'21:33',{app:'メール',date:'10月29日(木)'});
@@ -589,7 +589,7 @@ const $=s=>document.querySelector(s);let CUR=null,STEP=0,TIMERS=[];
 // 点灯タイマー（黒画面→何秒後に点灯）。端末ごとに保存
 function ls(k,d){try{const v=localStorage.getItem('sp_'+k);return v==null?d:v}catch(e){return d}}
 function lsset(k,v){try{localStorage.setItem('sp_'+k,v)}catch(e){}}
-let TMR=+(Q.get('t')||ls('tmr','0'))||0;let TMODE=Q.get('tm')||ls('tmode','open');let ARMED=false,LIT=false;
+let TMR=+(Q.get('t')||ls('tmr','0'))||0;let TMODE=Q.get('tm')||ls('tmode','open');let ARMED=false,LIT=false,WAIT=false;let NTMR=+(Q.get('nt')||ls('ntmr','0'))||0;
 function isBlack(){return CUR&&CUR.r(STEP).startsWith('<div class="full nosb"')}
 function clearT(){TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t)});TIMERS=[];stopRing()}
 function every(f,ms){const t=setInterval(f,ms);TIMERS.push(t);return t}
@@ -602,6 +602,7 @@ function stopRing(){ringNodes.forEach(o=>{try{o.stop()}catch(e){}});ringNodes=[]
 function chime(){if(!SOUND||STATIC)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;[[0,1047],[.12,1568]].forEach(([d,f])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,t0+d);g.gain.exponentialRampToValueAtTime(.001,t0+d+.35);o.connect(g).connect(AC.destination);o.start(t0+d);o.stop(t0+d+.4)})}catch(e){};try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 function sbMode(){const hide=SBM==='off'||(SBM==='auto'&&STANDALONE&&!STATIC);document.body.classList.toggle('nosb',hide)}
 function render(){clearT();const sc=CUR;if(sc.device==='pc'){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#scr').innerHTML=`<div id="stage" style="position:absolute;width:1920px;height:1080px;left:${(innerWidth-1920*k)/2}px;top:${(innerHeight-1080*k)/2}px;transform:scale(${k});transform-origin:0 0;overflow:hidden">${sc.r(STEP)}</div>`;$('#scr').style.background='#000'}else{$('#scr').innerHTML=sc.r(STEP);$('#scr').style.background='#fff'}sbMode();
+ const wasLit=LIT;WAIT=false;
  if(LIT){LIT=false;$('#scr').animate([{filter:'brightness(0)'},{filter:'brightness(1)'}],{duration:450,easing:'ease-out'})}
  ARMED=false;if(!STATIC&&TMR>0&&isBlack()&&STEP<CUR.steps-1){if(TMODE==='open')startTmr();else ARMED=true}
  const rootIsPC=sc.device==='pc';document.body.classList.toggle('isPC',rootIsPC);
@@ -621,7 +622,9 @@ function render(){clearT();const sc=CUR;if(sc.device==='pc'){const k=Math.min(in
  // 通話タイマー
  const ct=$('#ctimer');if(ct&&!STATIC&&/^\d\d:\d\d$/.test(ct.textContent)){let n=0;ct.textContent='00:00';every(()=>{n++;ct.textContent=`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`},1000)}
  // 着信音・通知音
- if(!STATIC){if(document.querySelector('.call .shake'))ring();if(document.querySelector('.ntf.slidein,.bub.pop,.pntf'))chime()}
+ if(!STATIC){if(document.querySelector('.call .shake'))ring();const arr=[...document.querySelectorAll('#scr .arrive')];
+  if(arr.length&&NTMR>0&&!wasLit){WAIT=true;arr.forEach(el=>el.style.visibility='hidden');later(()=>{WAIT=false;arr.forEach(el=>{el.style.visibility='';el.querySelectorAll('.pop').forEach(b=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});if(el.classList.contains('slidein')||el.classList.contains('pntf')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});chime()},NTMR*1000)}
+  else if(document.querySelector('.ntf.slidein,.bub.pop,.pntf'))chime()}
  // 文字入力（操作に反応して1文字ずつ）
  if(isTyping()){TYPED=0;drawTyped()}
  // 再生中の動画バー
@@ -664,6 +667,7 @@ if(!STATIC){let pt=null;
  $('#scr').addEventListener('pointerdown',e=>{pt=later(()=>{if(e.clientY<90){clearT();index()}},700)});
  $('#scr').addEventListener('pointerup',()=>{if(pt){clearTimeout(pt)}});
  $('#scr').addEventListener('click',e=>{goFS();if($('#idx').style.display!=='none')return;const w=innerWidth;
+  if(WAIT){if(e.clientX<w*.18)prev();return}
   if(isTyping()){const k=e.target.closest('.kbd span');if(k){k.dataset.k==='bs'?typeBack():typeOne();k.animate([{transform:'scale(1.25)',background:'#cfd5de'},{transform:'scale(1)'}],{duration:160});return}
    if(e.target.closest('[data-act="send"]')){typeSend();return}
    if(e.clientX<w*.18){prev();return}
@@ -682,11 +686,13 @@ function index(){$('#scr').style.display='none';const I=$('#idx');I.style.displa
  <div class="opt">端末 ${bt('device','ios','iPhone',DEV==='ios')}${bt('device','android','Android',DEV==='android')}</div>
  <div class="opt">写真 ${bt('gb','0','仮写真',!GB)}${bt('gb','1','グリーンバック',GB)}　音 ${bt('sound','1','あり',SOUND)}${bt('sound','0','なし',!SOUND)}</div>
  <div class="opt">黒画面→点灯 ${[0,3,5,10,15,20,30].map(n=>bt('tmr',n,n?n+'秒後':'手動（タップ）',TMR===n)).join('')}<span style="display:inline-flex;align-items:center;gap:4px">その他<input id="tmrc" type="number" min="1" max="600" inputmode="numeric" value="${[0,3,5,10,15,20,30].includes(TMR)?'':TMR}" style="width:64px;font-size:16px;border-radius:12px;border:1px solid #39414e;background:#222833;color:#fff;padding:5px 8px">秒</span></div>
+ <div class="opt">通知が届くまで ${[0,3,5,10,15,20,30].map(n=>bt('ntmr',n,n?n+'秒後':'すぐ',NTMR===n)).join('')}<span style="display:inline-flex;align-items:center;gap:4px">その他<input id="ntmrc" type="number" min="1" max="600" inputmode="numeric" value="${[0,3,5,10,15,20,30].includes(NTMR)?'':NTMR}" style="width:64px;font-size:16px;border-radius:12px;border:1px solid #39414e;background:#222833;color:#fff;padding:5px 8px">秒</span></div>
  <div class="opt">タイマー開始 ${bt('tmode','open','画面を開いたとき',TMODE==='open')}${bt('tmode','tap','黒画面をタップしたとき',TMODE==='tap')}</div>
- <div class="note" style="padding-top:0">点灯タイマーは黒画面から始まる画面（着信・通知）に効きます。タイマー中は黒画面をタップしても進みません（左端タップで戻る、上端長押しで一覧）。入力する画面（G03・G09・G14）は、スマホはキーボードのキーをタップ、PCはキーボードのどのキーを押しても1文字ずつ入ります。入力し終わったら送信ボタン（PCはEnterでも可）で送信。着信画面は「応答」で通話中へ、「拒否」や通話中の赤いボタンで通話終了→画面オフになります。</div>
+ <div class="note" style="padding-top:0">点灯タイマーは黒画面から始まる画面（着信・通知）に効きます。通知タイマーは、画面を表示してから通知・新着メッセージ（ロック画面の通知、PCのメール通知、LIMEの新着）が届くまでの秒数です。黒画面から点灯した直後の通知は、点灯と同時に出ます。タイマー中は黒画面をタップしても進みません（左端タップで戻る、上端長押しで一覧）。入力する画面（G03・G09・G14）は、スマホはキーボードのキーをタップ、PCはキーボードのどのキーを押しても1文字ずつ入ります。入力し終わったら送信ボタン（PCはEnterでも可）で送信。着信画面は「応答」で通話中へ、「拒否」や通話中の赤いボタンで通話終了→画面オフになります。</div>
  <div class="opt">画面上の時計 ${bt('sb','auto','自動',SBM==='auto')}${bt('sb','on','劇用を表示',SBM==='on')}${bt('sb','off','隠す',SBM==='off')}</div>
  ${SCREENS.map(s=>`<div class="it" data-id="${s.id}"><span class="id">${s.id}</span><span class="tt"><b>${s.s}</b> ${s.who}｜${s.t}</span><span class="st">${s.device==='pc'?'横長':'縦'} ${s.steps}段階</span></div>`).join('')}<div style="height:40px"></div>`;
- I.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;if(k==='device'){document.body.classList.remove(DEV);DEV=v;document.body.classList.add(DEV)}if(k==='gb')GB=v==='1';if(k==='sound')SOUND=v==='1';if(k==='sb')SBM=v;if(k==='tmr'){TMR=+v;lsset('tmr',v)}if(k==='tmode'){TMODE=v;lsset('tmode',v)}index()});
+ I.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;if(k==='device'){document.body.classList.remove(DEV);DEV=v;document.body.classList.add(DEV)}if(k==='gb')GB=v==='1';if(k==='sound')SOUND=v==='1';if(k==='sb')SBM=v;if(k==='tmr'){TMR=+v;lsset('tmr',v)}if(k==='tmode'){TMODE=v;lsset('tmode',v)}if(k==='ntmr'){NTMR=+v;lsset('ntmr',v)}index()});
+ const nc=$('#ntmrc');if(nc)nc.onchange=()=>{const n=Math.max(0,Math.min(600,+nc.value||0));NTMR=n;lsset('ntmr',String(n));index()};
  const tc=$('#tmrc');if(tc)tc.onchange=()=>{const n=Math.max(0,Math.min(600,+tc.value||0));TMR=n;lsset('tmr',String(n));index()};
  I.querySelectorAll('.it').forEach(r=>r.onclick=()=>{goFS();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}show(r.dataset.id,0);hint('右タップで次へ／上端長押しで一覧')})}
 window.__SCREENS=SCREENS.map(s=>({id:s.id,t:s.t,steps:s.steps,exp:s.exp||[...Array(s.steps).keys()].filter(k=>!s.r(k).startsWith('<div class="full nosb"')),size:s.device==='pc'?'landscape':'phone'}));
