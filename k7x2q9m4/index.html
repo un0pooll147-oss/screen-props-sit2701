@@ -314,12 +314,16 @@ const LIMEIC=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke
 const LIMECOL='#5fbf2a';
 function incoming(name,sub,tm){return `<div class="full call">${sb(tm,1)}<div class="avw"><div class="rip"></div><div class="rip b"></div>${av(name,110,'#58627a')}</div>
  <div class="nm">${name}</div><div class="sub">${sub||'携帯電話'}<span class="dots"></span></div>
- <div class="cbtns"><div class="cb"><i class="red">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</i>拒否</div><div class="cb"><i class="grn shake">${ic('phone',32,'#fff')}</i>応答</div></div></div>`}
+ <div class="cbtns"><div class="cb" data-act="decline" data-name="${name}"><i class="red">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</i>拒否</div><div class="cb" data-act="answer"><i class="grn shake">${ic('phone',32,'#fff')}</i>応答</div></div></div>`}
 function inCall(name,state,tm,opts={}){const g=[['micOff','消音'],['keypad','キーパッド'],['speaker','スピーカー'],['plus','通話を追加'],['video','ビデオ'],['user','連絡先']];
  return `<div class="full call">${sb(tm,1)}<div style="margin-top:${DEV==='android'?80:92}px;display:flex;justify-content:center">${av(name,84,'#58627a')}</div>
  <div class="nm" style="font-size:30px">${name}</div><div class="sub" id="ctimer">${state}</div>
  <div class="cgrid">${g.map(x=>`<div class="cg ${opts.on===x[0]?'on':''}"><i>${ic(x[0],30)}</i>${x[1]}</div>`).join('')}</div>
- <div class="endb">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</div></div>`}
+<div class="endb" data-act="hangup" data-name="${name}">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</div></div>`}
+function callEnded(name,dur,tm){return `<div class="full call fade">${sb(tm,1)}<div style="margin-top:${DEV==='android'?80:92}px;display:flex;justify-content:center;opacity:.55">${av(name,84,'#58627a')}</div>
+ <div class="nm" style="font-size:30px;opacity:.7">${name}</div><div class="sub">通話終了${dur?'　'+dur:''}</div>
+ <div class="cgrid" style="opacity:.35">${[['micOff','消音'],['keypad','キーパッド'],['speaker','スピーカー'],['plus','通話を追加'],['video','ビデオ'],['user','連絡先']].map(x=>`<div class="cg"><i>${ic(x[0],30)}</i>${x[1]}</div>`).join('')}</div>
+ <div class="endb" style="opacity:.35">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</div></div>`}
 function contactCard(name,tel,tm,press){return `<div class="full cont">${sb(tm,0)}<div class="top"><div class="hdr"><span>${DEV==='android'?ic('back',22):'<span style="display:flex;align-items:center">'+ic('back',22)+'連絡先</span>'}</span><span>${DEV==='android'?ic('more',22):'編集'}</span></div>
  <div class="big">${av(name,96)}<div class="nm">${name}</div></div>
  <div class="cact"><div>${ic('chat',22)}メッセージ</div><div class="${press?'press':''}">${ic('phoneL',22)}電話</div><div>${ic('video',22)}ビデオ</div><div>${ic('mail',22)}メール</div></div>
@@ -582,6 +586,11 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 // ===== 実行時 =====
 const $=s=>document.querySelector(s);let CUR=null,STEP=0,TIMERS=[];
+// 点灯タイマー（黒画面→何秒後に点灯）。端末ごとに保存
+function ls(k,d){try{const v=localStorage.getItem('sp_'+k);return v==null?d:v}catch(e){return d}}
+function lsset(k,v){try{localStorage.setItem('sp_'+k,v)}catch(e){}}
+let TMR=+(Q.get('t')||ls('tmr','0'))||0;let TMODE=Q.get('tm')||ls('tmode','open');let ARMED=false,LIT=false;
+function isBlack(){return CUR&&CUR.r(STEP).startsWith('<div class="full nosb"')}
 function clearT(){TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t)});TIMERS=[];stopRing()}
 function every(f,ms){const t=setInterval(f,ms);TIMERS.push(t);return t}
 function later(f,ms){const t=setTimeout(f,ms);TIMERS.push(t);return t}
@@ -593,6 +602,8 @@ function stopRing(){ringNodes.forEach(o=>{try{o.stop()}catch(e){}});ringNodes=[]
 function chime(){if(!SOUND||STATIC)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;[[0,1047],[.12,1568]].forEach(([d,f])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,t0+d);g.gain.exponentialRampToValueAtTime(.001,t0+d+.35);o.connect(g).connect(AC.destination);o.start(t0+d);o.stop(t0+d+.4)})}catch(e){};try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 function sbMode(){const hide=SBM==='off'||(SBM==='auto'&&STANDALONE&&!STATIC);document.body.classList.toggle('nosb',hide)}
 function render(){clearT();const sc=CUR;if(sc.device==='pc'){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#scr').innerHTML=`<div id="stage" style="position:absolute;width:1920px;height:1080px;left:${(innerWidth-1920*k)/2}px;top:${(innerHeight-1080*k)/2}px;transform:scale(${k});transform-origin:0 0;overflow:hidden">${sc.r(STEP)}</div>`;$('#scr').style.background='#000'}else{$('#scr').innerHTML=sc.r(STEP);$('#scr').style.background='#fff'}sbMode();
+ if(LIT){LIT=false;$('#scr').animate([{filter:'brightness(0)'},{filter:'brightness(1)'}],{duration:450,easing:'ease-out'})}
+ ARMED=false;if(!STATIC&&TMR>0&&isBlack()&&STEP<CUR.steps-1){if(TMODE==='open')startTmr();else ARMED=true}
  const rootIsPC=sc.device==='pc';document.body.classList.toggle('isPC',rootIsPC);
  // 波形・キャンバス
  const wv=$('#wv');if(wv){const data=waveData(160,55);const lens=[[0,1],[.34,.48],[0,1],[0,1]];
@@ -636,22 +647,32 @@ function goFS(){if(document.fullscreenElement||document.webkitFullscreenElement)
  try{const r=(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 // ===== 操作 =====
 function show(id,step){CUR=SCREENS.find(x=>x.id===id)||SCREENS[0];STEP=Math.max(0,Math.min(step||0,CUR.steps-1));$('#idx').style.display='none';$('#scr').style.display='block';render()}
+function startTmr(){ARMED=false;later(()=>{LIT=true;next()},TMR*1000)}
+function endCall(name){clearT();const dur=($('#ctimer')||{}).textContent;const tm=(document.querySelector('.sb span')||{}).textContent||'';$('#scr').innerHTML=callEnded(name,/^\d\d:\d\d$/.test(dur||'')?dur:'',tm);sbMode();later(()=>{$('#scr').innerHTML=black();sbMode()},1800)}
 function next(){if(STEP<CUR.steps-1){STEP++;render()}}
 function prev(){if(STEP>0){STEP--;render()}}
 function hint(t){const h=document.createElement('div');h.className='hint';h.textContent=t;document.body.appendChild(h);setTimeout(()=>h.style.opacity=0,1800);setTimeout(()=>h.remove(),2500)}
 if(!STATIC){let pt=null;
  $('#scr').addEventListener('pointerdown',e=>{pt=later(()=>{if(e.clientY<90){clearT();index()}},700)});
  $('#scr').addEventListener('pointerup',()=>{if(pt){clearTimeout(pt)}});
- $('#scr').addEventListener('click',e=>{goFS();if($('#idx').style.display!=='none')return;const w=innerWidth;if(e.clientX<w*.18)prev();else next()});
+ $('#scr').addEventListener('click',e=>{goFS();if($('#idx').style.display!=='none')return;const w=innerWidth;
+  const a=e.target.closest('[data-act]');if(a){const k=a.dataset.act;if(k==='answer'){clearT();next();return}if(k==='decline'||k==='hangup'){endCall(a.dataset.name);return}}
+  if(e.clientX<w*.18){prev();return}
+  if(TMR>0&&isBlack()&&STEP<CUR.steps-1&&$('#scr').querySelector('.nosb')){if(ARMED)startTmr();return}
+  next()});
  addEventListener('keydown',e=>{if($('#idx').style.display!=='none')return;if(e.key==='ArrowRight'||e.key===' ')next();if(e.key==='ArrowLeft')prev();if(e.key==='Escape'){clearT();index()}})}
 function index(){$('#scr').style.display='none';const I=$('#idx');I.style.display='block';
  const bt=(k,v,l,cur)=>`<button data-k="${k}" data-v="${v}" class="${cur?'on':''}">${l}</button>`;
  I.innerHTML=`<h1>嫉妬が終わるとき　劇用画面（デジ美）</h1><div class="note">画面名をタップ → 全画面で表示。画面の右側をタップで次へ／左端で戻る／上端を長押しで一覧に戻る（PCは ← → キー、Escで一覧）。<br>アプリ名・会社名・アカウント・日付などで「仮」とあるものは美打ちで確認します。</div>
  <div class="opt">端末 ${bt('device','ios','iPhone',DEV==='ios')}${bt('device','android','Android',DEV==='android')}</div>
  <div class="opt">写真 ${bt('gb','0','仮写真',!GB)}${bt('gb','1','グリーンバック',GB)}　音 ${bt('sound','1','あり',SOUND)}${bt('sound','0','なし',!SOUND)}</div>
+ <div class="opt">黒画面→点灯 ${[0,3,5,10,15,20,30].map(n=>bt('tmr',n,n?n+'秒後':'手動（タップ）',TMR===n)).join('')}<span style="display:inline-flex;align-items:center;gap:4px">その他<input id="tmrc" type="number" min="1" max="600" inputmode="numeric" value="${[0,3,5,10,15,20,30].includes(TMR)?'':TMR}" style="width:64px;font-size:16px;border-radius:12px;border:1px solid #39414e;background:#222833;color:#fff;padding:5px 8px">秒</span></div>
+ <div class="opt">タイマー開始 ${bt('tmode','open','画面を開いたとき',TMODE==='open')}${bt('tmode','tap','黒画面をタップしたとき',TMODE==='tap')}</div>
+ <div class="note" style="padding-top:0">点灯タイマーは黒画面から始まる画面（着信・通知）に効きます。タイマー中は黒画面をタップしても進みません（左端タップで戻る、上端長押しで一覧）。着信画面は「応答」で通話中へ、「拒否」や通話中の赤いボタンで通話終了→画面オフになります。</div>
  <div class="opt">画面上の時計 ${bt('sb','auto','自動',SBM==='auto')}${bt('sb','on','劇用を表示',SBM==='on')}${bt('sb','off','隠す',SBM==='off')}</div>
  ${SCREENS.map(s=>`<div class="it" data-id="${s.id}"><span class="id">${s.id}</span><span class="tt"><b>${s.s}</b> ${s.who}｜${s.t}</span><span class="st">${s.device==='pc'?'横長':'縦'} ${s.steps}段階</span></div>`).join('')}<div style="height:40px"></div>`;
- I.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;if(k==='device'){document.body.classList.remove(DEV);DEV=v;document.body.classList.add(DEV)}if(k==='gb')GB=v==='1';if(k==='sound')SOUND=v==='1';if(k==='sb')SBM=v;index()});
+ I.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;if(k==='device'){document.body.classList.remove(DEV);DEV=v;document.body.classList.add(DEV)}if(k==='gb')GB=v==='1';if(k==='sound')SOUND=v==='1';if(k==='sb')SBM=v;if(k==='tmr'){TMR=+v;lsset('tmr',v)}if(k==='tmode'){TMODE=v;lsset('tmode',v)}index()});
+ const tc=$('#tmrc');if(tc)tc.onchange=()=>{const n=Math.max(0,Math.min(600,+tc.value||0));TMR=n;lsset('tmr',String(n));index()};
  I.querySelectorAll('.it').forEach(r=>r.onclick=()=>{goFS();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}show(r.dataset.id,0);hint('右タップで次へ／上端長押しで一覧')})}
 window.__SCREENS=SCREENS.map(s=>({id:s.id,t:s.t,steps:s.steps,exp:s.exp||[...Array(s.steps).keys()].filter(k=>!s.r(k).startsWith('<div class="full nosb"')),size:s.device==='pc'?'landscape':'phone'}));
 if(Q.get('s'))show(Q.get('s'),+(Q.get('step')||0));else index();
