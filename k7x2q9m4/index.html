@@ -685,7 +685,12 @@ function hint(t){const h=document.createElement('div');h.className='hint';h.text
 if(!STATIC){let pt=null;
  $('#scr').addEventListener('pointerdown',e=>{pt=later(()=>{if(e.clientY<90){clearT();index()}},700)});
  $('#scr').addEventListener('pointerup',()=>{if(pt){clearTimeout(pt)}});
+ // 一覧に戻る：①左上の角を3回タップ ②2本指で長押し ③上端を長押し（従来）
+ let CT=[];function inCorner(e){return e.clientX<90&&e.clientY<110}
+ function toIndex(){clearT();index()}
+ $('#scr').addEventListener('touchstart',e=>{if(e.touches.length>=2){const t=setTimeout(toIndex,600);const c=()=>{clearTimeout(t);removeEventListener('touchend',c)};addEventListener('touchend',c)}},{passive:true});
  $('#scr').addEventListener('click',e=>{goFS();if($('#idx').style.display!=='none')return;const w=innerWidth;
+  if(inCorner(e)){const now=Date.now();CT=CT.filter(t=>now-t<900);CT.push(now);if(CT.length>=3){CT=[];toIndex()}return}
   if(WAIT){if(e.clientX<w*.18)prev();return}
   if(isTyping()){const cd=e.target.closest('#cand span');if(cd){typeCommit(cd.dataset.cand);return}const k=e.target.closest('.kbd span');if(k){if(k.dataset.k==='bs')typeBack();else if(k.dataset.k==='ent'){if(PH.c)typeCommit('c')}else typeOne();k.animate([{transform:'scale(1.25)',background:'#cfd5de'},{transform:'scale(1)'}],{duration:160});return}
    if(e.target.closest('[data-act="send"]')){typeSend();return}
@@ -701,7 +706,7 @@ if(!STATIC){let pt=null;
    if(e.key.length===1||e.key==='Enter'||e.key==='Process'||e.key==='Unidentified')typeOne();return}if(e.key==='ArrowRight'||e.key===' ')next();if(e.key==='ArrowLeft')prev();if(e.key==='Escape'){clearT();index()}})}
 function index(){$('#scr').style.display='none';const I=$('#idx');I.style.display='block';
  const bt=(k,v,l,cur)=>`<button data-k="${k}" data-v="${v}" class="${cur?'on':''}">${l}</button>`;
- I.innerHTML=`<h1>嫉妬が終わるとき　劇用画面（デジ美）</h1><div class="note">画面名をタップ → 全画面で表示。画面の右側をタップで次へ／左端で戻る／上端を長押しで一覧に戻る（PCは ← → キー、Escで一覧）。<br>店名・会社名・アカウント・日付など、仮で入れている値はスプシ（デジ美引継ぎ用のL列）にまとめています。</div>
+ I.innerHTML=`<h1>嫉妬が終わるとき　劇用画面（デジ美）</h1><div class="note">画面名をタップ → 全画面で表示。画面の右側をタップで次へ／左端で戻る／<b>一覧に戻るのは「左上の角を3回タップ」か「2本指で長押し」</b>（PCは ← → キー、Escで一覧）。<br>店名・会社名・アカウント・日付など、仮で入れている値はスプシ（デジ美引継ぎ用のL列）にまとめています。</div>
  <div class="opt">端末 ${bt('device','ios','iPhone',DEV==='ios')}${bt('device','android','Android',DEV==='android')}</div>
  <div class="opt">写真 ${bt('gb','0','仮写真',!GB)}${bt('gb','1','グリーンバック',GB)}　音 ${bt('sound','1','あり',SOUND)}${bt('sound','0','なし',!SOUND)}</div>
  <div class="opt">黒画面→点灯 ${[0,3,5,10,15,20,30].map(n=>bt('tmr',n,n?n+'秒後':'手動（タップ）',TMR===n)).join('')}<span style="display:inline-flex;align-items:center;gap:4px">その他<input id="tmrc" type="number" min="1" max="600" inputmode="numeric" value="${[0,3,5,10,15,20,30].includes(TMR)?'':TMR}" style="width:64px;font-size:16px;border-radius:12px;border:1px solid #39414e;background:#222833;color:#fff;padding:5px 8px">秒</span></div>
