@@ -389,7 +389,7 @@ const YR=2026;const WD='日月火水木金土';
 function wd(m,d,y){return WD[new Date(y||YR,m-1,d).getDay()]}
 function jdate(m,d){return `${m}月${d}日 ${wd(m,d)}曜日`}
 function jd2(m,d){return `${m}月${d}日（${wd(m,d)}）`}
-const TEL={hamada:'090-0123-4567',takumi:'080-0987-6543'};
+const TEL={hamada:'090-3847-2165',takumi:'080-6219-5073'};
 // ===== カレンダー（スマホ）=====
 const EVC={work:'#e2365b',school:'#3b82f6',lesson:'#8b5cf6',meet:'#10b981',media:'#f59e0b'};
 function calMonth(y,m,ev,sel){const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate();let h=WD.split('').map(x=>`<div class="dw">${x}</div>`).join('');
