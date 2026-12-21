@@ -117,6 +117,11 @@ body.android{font-family:Roboto,"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans
 .lnk{background:#fff;border-radius:16px;overflow:hidden;max-width:74%;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .lnk .lt{padding:9px 12px;font-size:14px;font-weight:700;line-height:1.4}
 .lnk .ld{padding:0 12px 10px;font-size:11.5px;color:#7a8592}
+.cmp{border-bottom:1.5px solid currentColor}
+.cnv{border-bottom:3px solid #2b6cf0;background:#d6e4ff}
+#cand{display:flex;gap:6px;overflow:hidden;padding:7px 8px;background:#d3d6dc;border-top:.5px solid #b9bec7;min-height:44px}
+.android #cand{background:#e9ecf1}
+#cand span{background:#fff;border-radius:8px;padding:6px 12px;font-size:16px;white-space:nowrap;box-shadow:0 1px 0 #9aa0a8}
 .kbd{background:#d3d6dc;height:258px;padding:8px 4px 0;display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:44px;gap:9px 5px}
 .kbd span{background:#fff;border-radius:6px;box-shadow:0 1px 0 #8b8e93;display:flex;align-items:center;justify-content:center;font-size:20px;color:#111}
 .kbd span.g{background:#acb2bc;font-size:14px}
@@ -334,8 +339,8 @@ function chatScr(o){// o:{tm,name,msgs:[{me,t,time,read,anim,link}],inp,caret,kb
   const body=x.link?`<div class="lnk ${x.anim?'bub pop':''}" style="padding:0">${photo(x.link.key,x.link.label,'height:120px')}<div class="lt">${x.link.title}</div><div class="ld">${x.link.dom}</div></div>`:`<div class="bub ${x.anim?'pop':''}">${x.t}</div>`;
   return `<div class="mrow ${x.me?'me':'th'} ${x.anim&&!x.me?'arrive':''}">${x.me?'':av(o.name,34)}${body}<div class="meta">${x.me&&x.read?x.read+'<br>':''}${x.time||''}</div></div>`}).join('');
  const inp=o.inp?`<div class="f">${o.inp}${o.caret?'<span class="caret"></span>':''}</div>`:`<div class="f ph0">${o.caret?'<span class="caret" style="margin:0 2px 0 -2px"></span>':''}メッセージを入力</div>`;
- const K=[['g','→'],['','あ'],['','か'],['','さ'],['bs',ic('back',18)],['g',ic('undo',18)],['','た'],['','な'],['','は'],['g','空白'],['g','ABC'],['','ま'],['','や'],['','ら'],['b','改行'],['g',ic('globe',18)],['','゛゜'],['','わ'],['','、。?!']];
- const kb=o.kbd?`<div class="kbd" style="grid-template-columns:1fr 1.25fr 1.25fr 1.25fr 1fr;grid-auto-rows:50px;gap:7px 6px;height:auto;padding:8px 6px 10px">${K.map(k=>`<span ${k[0]==='bs'?'data-k="bs"':''} class="${k[0]==='g'||k[0]==='b'||k[0]==='bs'?'g':''}" style="${k[0]==='b'?'grid-row:span 2;background:#2b7cff;color:#fff':''}">${k[1]}</span>`).join('')}</div>`:'';
+ const K=[['g','→'],['','あ'],['','か'],['','さ'],['bs',ic('back',18)],['g',ic('undo',18)],['','た'],['','な'],['','は'],['g','空白'],['g','ABC'],['','ま'],['','や'],['','ら'],['b ent','改行'],['g',ic('globe',18)],['','゛゜'],['','わ'],['','、。?!']];
+ const kb=o.kbd?`<div class="kbd" style="grid-template-columns:1fr 1.25fr 1.25fr 1.25fr 1fr;grid-auto-rows:50px;gap:7px 6px;height:auto;padding:8px 6px 10px">${K.map(k=>`<span ${k[0]==='bs'?'data-k="bs"':''}${k[0]==='b ent'?'data-k="ent"':''} class="${k[0]==='g'||k[0]==='b ent'||k[0]==='bs'?'g':''}" style="${k[0]==='b ent'?'grid-row:span 2;background:#2b7cff;color:#fff':''}">${k[1]}</span>`).join('')}</div>`:'';
  return `<div class="full chat col">${sb(o.tm,0)}<div class="top" style="background:#fff"></div><div class="ch">${ic('back',24)}<span class="n">${o.name}</span>${ic('search',22)}${ic('phoneL',22)}${ic('menu',22)}</div>
  <div class="msgs grow" style="justify-content:flex-end">${o.date?`<div class="dsep">${o.date}</div>`:''}${m}</div>
  <div class="cin">${ic('plus',24,'#6b7684')}${ic('camera',24,'#6b7684')}${inp}${o.inp?`<span data-act="send" style="width:34px;height:34px;border-radius:50%;background:${LIMECOL};display:flex;align-items:center;justify-content:center">${ic('send',18,'#fff')}</span>`:ic('mic',24,'#6b7684')}</div>${kb}<div class="bot" style="background:${o.kbd?(DEV==='android'?'#e9ecf1':'#d3d6dc'):'#fff'}"></div></div>`}
@@ -475,6 +480,7 @@ const T={
  kill:'桐島凪、絶対ブッ刺す。めった刺しにする。TOKYOアワード伝説にする',
  nagi94:'いつのまにかフォロワー50万人超えてました！ありがとうございます！'
 };
+const IME={"g03":[{"k":"はまだしゃちょう","o":"浜田社長","u":[["は","ha"],["ま","ma"],["だ","da"],["しゃ","sha"],["ちょ","cho"],["う","u"]]},{"nl":1},{"nl":1},{"k":"おつかれさまです。","o":"お疲れさまです。","u":[["お","o"],["つ","tsu"],["か","ka"],["れ","re"],["さ","sa"],["ま","ma"],["で","de"],["す","su"],["。","."]]},{"k":"きりしまです。","o":"桐島です。","u":[["き","ki"],["り","ri"],["し","shi"],["ま","ma"],["で","de"],["す","su"],["。","."]]},{"nl":1},{"k":"まねーじゃーの","o":"マネージャーの","u":[["ま","ma"],["ね","ne"],["ー","-"],["じゃ","ja"],["ー","-"],["の","no"]]},{"k":"おはなし、","o":"お話、","u":[["お","o"],["は","ha"],["な","na"],["し","shi"],["、",","]]},{"k":"ありがとうございます。","o":"ありがとうございます。","u":[["あ","a"],["り","ri"],["が","ga"],["と","to"],["う","u"],["ご","go"],["ざ","za"],["い","i"],["ま","ma"],["す","su"],["。","."]]},{"k":"つぎの","o":"次の","u":[["つ","tsu"],["ぎ","gi"],["の","no"]]},{"k":"おーでぃしょんを","o":"オーディションを","u":[["お","o"],["ー","-"],["でぃ","dhi"],["しょ","sho"],["ん","n"],["を","wo"]]},{"k":"うけてから","o":"受けてから","u":[["う","u"],["け","ke"],["て","te"],["か","ka"],["ら","ra"]]},{"k":"また","o":"また","u":[["ま","ma"],["た","ta"]]},{"k":"かんがえさせてください。","o":"考えさせてください。","u":[["か","ka"],["ん","n"],["が","ga"],["え","e"],["さ","sa"],["せ","se"],["て","te"],["く","ku"],["だ","da"],["さ","sa"],["い","i"],["。","."]]},{"nl":1},{"nl":1},{"k":"よろしくおねがいいたします。","o":"よろしくお願いいたします。","u":[["よ","yo"],["ろ","ro"],["し","shi"],["く","ku"],["お","o"],["ね","ne"],["が","ga"],["い","i"],["い","i"],["た","ta"],["し","shi"],["ま","ma"],["す","su"],["。","."]]}],"g09":[{"k":"じょゆうとして","o":"女優として","u":[["じょ","jo"],["ゆ","yu"],["う","u"],["と","to"],["し","shi"],["て","te"]]},{"k":"ふっきする","o":"復帰する","u":[["ふ","fu"],["っき","kki"],["す","su"],["る","ru"]]},{"k":"いしは","o":"意思は","u":[["い","i"],["し","shi"],["は","ha"]]},{"k":"ありません。","o":"ありません。","u":[["あ","a"],["り","ri"],["ま","ma"],["せ","se"],["ん","nn"],["。","."]]},{"k":"じたいさせていただきます","o":"辞退させていただきます","u":[["じ","ji"],["た","ta"],["い","i"],["さ","sa"],["せ","se"],["て","te"],["い","i"],["た","ta"],["だ","da"],["き","ki"],["ま","ma"],["す","su"]]}]};
 const REI={name:'れい',handle:'@reireidayo',avk:'reirei_icon',avbg:'#222'};
 const NAGI={name:'桐島凪',handle:'@nagi_kirishima',avk:'nagi_icon',avbg:'#d6608a'};
 const YOMI=(p,pct,t)=>vidBox('yomiawase','読み合わせ動画の切り抜き<br>（読み合わせ時に撮影）',p,pct,t);
@@ -491,7 +497,7 @@ function newsBody(paras){return paras.map(p=>`<p style="margin-bottom:16px">${p}
 const SCREENS=[
 {id:'G01',s:'S3',who:'澪スマホ',t:'浜田社長から着信（黒画面→着信→通話中）',steps:3,call:1,ring:'浜田社長',r:s=>ringScreen('浜田社長','21:12',s)},
 {id:'G02',s:'S16',who:'凪スマホ',t:'カレンダー：授業と仕事が重なる（月表示→その日の詳細）',steps:2,r:s=>calPhone({tm:'22:05',y:YR,m:10,ev:EV16,sel:s?15:0,detail:s?dayTimeline(jd2(10,15),[{s:13*60+20,e:15*60+10,n:'5・6限 授業',sub:'数学・英語',k:'school'},{s:14*60,e:16*60,n:'雑誌取材・撮影',sub:'事務所 3F会議室',k:'media',col:1}],1):`<div style="padding:14px 16px;font-size:14px;color:#888">日付をタップすると予定を表示</div>${[['10月15日（木）','5・6限 授業／雑誌取材・撮影','media'],['10月19日（月）','授業／ドラマ撮影','work'],['10月22日（木）','授業／ドラマ撮影','work']].map(x=>`<div class="evl"><div class="bar" style="background:${EVC[x[2]]}"></div><div><div class="n" style="font-size:15px">${x[1]}</div><div class="s">${x[0]}</div></div></div>`).join('')}`})},
-{id:'G03',s:'S16',who:'澪PC',device:'pc',t:'浜田社長へメール送信（入力中→入力完了→送信済み）',steps:3,typing:{step:0,el:'#cbody',text:T.g03,press:1},r:s=>desk(win(260,80,1400,900,'メール',mailApp({list:MAILS_BASE.slice(0,2),compose:s<2?{to:'浜田社長',subj:'マネージャーの件（仮）',body:s===0?T.g03.slice(0,52):T.g03,caret:1,press:s===1}:null,read:s===2?{subj:'マネージャーの件（仮）',from:'桐島澪',addr:'mio.k@example.jp',to:'浜田社長',time:'23:41',body:T.g03}:null,folder:s===2?'送信済み':'受信'})+(s===2?`<div class="toast fade" style="left:50%;transform:translateX(-50%);bottom:40px">${ic('checkC',22,'#7ee0a1')}メッセージを送信しました</div>`:'')),'23:40',{app:'メール',date:'10月14日(水)'})},
+{id:'G03',s:'S16',who:'澪PC',device:'pc',t:'浜田社長へメール送信（入力中→入力完了→送信済み）',steps:3,typing:{step:0,el:'#cbody',text:T.g03,press:1,ime:IME.g03},r:s=>desk(win(260,80,1400,900,'メール',mailApp({list:MAILS_BASE.slice(0,2),compose:s<2?{to:'浜田社長',subj:'マネージャーの件（仮）',body:s===0?T.g03.slice(0,52):T.g03,caret:1,press:s===1}:null,read:s===2?{subj:'マネージャーの件（仮）',from:'桐島澪',addr:'mio.k@example.jp',to:'浜田社長',time:'23:41',body:T.g03}:null,folder:s===2?'送信済み':'受信'})+(s===2?`<div class="toast fade" style="left:50%;transform:translateX(-50%);bottom:40px">${ic('checkC',22,'#7ee0a1')}メッセージを送信しました</div>`:'')),'23:40',{app:'メール',date:'10月14日(水)'})},
 {id:'G04',s:'S21',who:'澪スマホ',t:'浜田社長からメッセージ（黒画面→通知→トーク画面）',steps:3,r:s=>[()=>black(),()=>ringLock(10,27,'13:20',{t:'浜田社長',b:T.g04}),()=>chatScr({tm:'13:21',name:'浜田社長',date:'今日',msgs:[{me:1,t:'お疲れさまです。オーディション行ってきました！',time:'10/23 18:40',read:'既読'},{t:'おつかれ。結果わかったら連絡する',time:'10/23 19:02'},{t:T.g04,time:'13:20',anim:1}]})][s]()},
 {id:'G05',s:'S21',who:'澪スマホ',t:'浜田社長へ電話をかける（連絡先→電話を押す→発信中→通話中）',steps:4,r:s=>[()=>contactCard('浜田社長',TEL.hamada,'13:22'),()=>contactCard('浜田社長',TEL.hamada,'13:22',1),()=>inCall('浜田社長','<span class="dots">発信中</span>','13:22'),()=>inCall('浜田社長','00:05','13:22')][s]()},
 {id:'G06',s:'S27',who:'Pスマホ',t:'Tsuotter（X風）読み合わせ動画を再生（停止→再生中）',steps:2,vid:1,r:s=>`<div class="full ts">${tsTop('14:05',null,['おすすめ','フォロー中'],0)}${tsPost(Object.assign({},REI,{when:'5時間',text:'#新ドラマ の読み合わせ動画が上がってた。\n隣で読んでるこの人、誰？　演技うますぎない？（仮）',media:YOMI(s===1,s?38:0,s?'0:18':'0:00'),c:'1,862',r:'904',l:'2,986',v:'28.4万'}))}${tsPost({name:'エンタメ情報まとめ（仮）',handle:'@ent_matome_xx',when:'6時間',text:'新ドラマのキャストが続々発表',c:'12',r:'40',l:'311',v:'2.1万'})}${tsBottom()}${sb('14:05',0)}</div>`},
@@ -500,7 +506,7 @@ const SCREENS=[
  <div style="color:#536471;font-size:14px;padding:12px 14px;border-bottom:.5px solid #e6e9ec">午前 7:12 · ${jd2(11,2)} · <b style="color:#0f1419">41.2万</b> 件の表示</div><div class="stat"><span><b>3,418</b> 件の返信</span><span><b>1,276</b> 件のリポスト</span><span><b>3,527</b> 件のいいね</span></div>
  <div class="pact" style="padding:10px 28px;margin:0;border-bottom:.5px solid #e6e9ec">${['comment','repost','heart','bookmark','share'].map(n=>ic(n,22)).join('')}</div>${replies}</div></div>${tsBottom()}${sb('12:40',0)}</div>`}},
 {id:'G08',s:'S35',who:'澪PC',device:'pc',t:'凪の仕事予定表（翌月・女優業多め、時々学校）',steps:1,r:s=>desk(win(120,70,1680,960,'カレンダー',pcCal(YR,11,PC11,'桐島凪 予定表（仮）<br>11月')),'21:30',{app:'カレンダー',date:'10月29日(木)'})},
-{id:'G09',s:'S35',who:'澪PC',device:'pc',t:'新着メール→開く→返信入力→送信→削除「メールを削除しました」',steps:6,typing:{step:2,el:'#cbody',text:T.g09reply,press:1},r:s=>{const quote='> '+T.wadaBody.split('\n').slice(0,4).join('\n> ');
+{id:'G09',s:'S35',who:'澪PC',device:'pc',t:'新着メール→開く→返信入力→送信→削除「メールを削除しました」',steps:6,typing:{step:2,el:'#cbody',text:T.g09reply,press:1,ime:IME.g09},r:s=>{const quote='> '+T.wadaBody.split('\n').slice(0,4).join('\n> ');
  if(s===0)return desk(win(120,70,1680,960,'カレンダー',pcCal(YR,11,PC11,'桐島凪 予定表（仮）<br>11月'))+`<div class="pntf arrive" data-kind="mail">${ic('mail',30,'#2b6cf0')}<div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>メール</span><span>今</span></div><b style="font-size:16px">和田</b><div style="font-size:15px;font-weight:600">${WADA.subj}</div><div style="font-size:14px;color:#444;line-height:1.5">${WADA.prev}</div></div></div>`,'21:31',{app:'カレンダー',date:'10月29日(木)'});
  const list=[Object.assign({},WADA,{unread:s===1?0:0,sel:s<5})].concat(MAILS_BASE);
  if(s===1)return desk(win(160,60,1600,980,'メール',mailApp({unread:'',list,read:Object.assign({to:'桐島澪',addr:'wada.office@example.jp',time:'21:31',from:'和田'},WADA,{body:T.wadaBody})})),'21:32',{app:'メール',date:'10月29日(木)'});
@@ -517,7 +523,7 @@ const SCREENS=[
  <div style="margin:0 16px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)">${photo('restaurant','レストランの写真<br>（GPT生成）','height:150px')}<div style="padding:14px 16px"><div style="font-size:19px;font-weight:800">リストランテ ルーチェ（仮）</div><div style="font-size:13px;color:#777;margin-top:3px">イタリアン・恵比寿（仮）</div>
  ${[['calendar',jd2(11,7)+' 19:00'],['users','2名'],['utensils','シェフおまかせコース（仮）'],['user','工藤 拓海 様']].map(x=>`<div style="display:flex;gap:10px;align-items:center;margin-top:12px;font-size:16px">${ic(x[0],20,'#b5452f')}${x[1]}</div>`).join('')}</div></div>
  <div style="display:flex;gap:10px;margin:18px 16px 0"><div style="flex:1;border:1.5px solid #b5452f;color:#b5452f;border-radius:24px;padding:11px 0;text-align:center;font-weight:700">カレンダーに追加</div><div style="flex:1;background:#b5452f;color:#fff;border-radius:24px;padding:11px 0;text-align:center;font-weight:700">予約内容を共有</div></div><div class="grow"></div><div class="bot"></div></div>`},
-{id:'G14',s:'S52',who:'拓海スマホ',t:'LIME：凪から通知→開く→返信入力→送信→凪から返信→閉じる',steps:6,typing:{step:2,el:'.cin .f',text:'こちらこそありがとうございます'},r:s=>{const nm='桐島凪';const m1={t:'拓海さん、本日も撮影ありがとうございました',time:'23:09'};const m2={me:1,t:'こちらこそありがとうございます',time:'23:11',read:'既読'};const m3={t:'またお芝居について教えてください！',time:'23:11'};
+{id:'G14',s:'S52',who:'拓海スマホ',t:'LIME：凪から通知→開く→返信入力→送信→凪から返信→閉じる',steps:6,typing:{step:2,el:'.cin .f',text:'こちらこそありがとうございます',phone:1},r:s=>{const nm='桐島凪';const m1={t:'拓海さん、本日も撮影ありがとうございました',time:'23:09'};const m2={me:1,t:'こちらこそありがとうございます',time:'23:11',read:'既読'};const m3={t:'またお芝居について教えてください！',time:'23:11'};
  return [()=>ringLock(11,4,'23:09',{t:nm,b:m1.t}),()=>chatScr({tm:'23:10',name:nm,date:'今日',msgs:[m1]}),()=>chatScr({tm:'23:10',name:nm,date:'今日',msgs:[m1],inp:'こちらこそあり',caret:1,kbd:1}),()=>chatScr({tm:'23:11',name:nm,date:'今日',msgs:[m1,Object.assign({anim:1},m2,{read:''})]}),()=>chatScr({tm:'23:11',name:nm,date:'今日',msgs:[m1,m2,Object.assign({anim:1},m3)]}),()=>black()][s]()}},
 {id:'G15',s:'S53',who:'凪スマホ',t:'LIME：拓海とのやり取り（凪側・静止）→スクショ演出',steps:2,r:s=>chatScr({tm:'23:58',name:'拓海さん',date:'今日',msgs:[{me:1,t:'拓海さん、本日も撮影ありがとうございました',time:'23:09',read:'既読'},{t:'こちらこそありがとうございます',time:'23:11'},{me:1,t:'またお芝居について教えてください！',time:'23:11',read:'既読'}]})+(s?`<div class="full fade" style="background:#fff;opacity:0;animation:flash .5s ease-out"></div><div style="position:absolute;left:14px;bottom:${DEV==='android'?40:44}px;width:96px;height:196px;border:3px solid #fff;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.4);background:#e8edf3;overflow:hidden" class="fade"><div style="transform:scale(.245);transform-origin:0 0;width:393px;height:800px;pointer-events:none">${chatScr({tm:'23:58',name:'拓海さん',msgs:[{me:1,t:'拓海さん、本日も撮影ありがとうございました',time:'23:09',read:'既読'},{t:'こちらこそありがとうございます',time:'23:11'},{me:1,t:'またお芝居について教えてください！',time:'23:11',read:'既読'}]})}</div></div>`:'')},
 {id:'G16',s:'S55',who:'凪スマホ',t:'ファイル：録音データ（音声ファイルとわかる一覧）',steps:1,r:s=>filesApp({tm:'1:24',title:'録音',items:[{n:'マリン_控室_0914.m4a（仮）',s:'9月14日 18:22 · 3:42 · 3.4MB',hl:1},{n:'新規録音 9.m4a',s:'9月12日 · 0:28'},{n:'事務所 打合せ.m4a',s:'9月10日 · 12:05'},{n:'台本読み_昼ドラ.m4a',s:'9月3日 · 3:18'},{n:'新規録音 6.m4a',s:'8月29日 · 1:02'}]})},
@@ -626,7 +632,7 @@ function render(){clearT();const sc=CUR;if(sc.device==='pc'){const iw=innerWidth
   const DLY=arr.some(el=>el.dataset.kind==='mail')?MTMR:NTMR;if(arr.length&&DLY>0&&!wasLit){WAIT=true;arr.forEach(el=>el.style.visibility='hidden');later(()=>{WAIT=false;arr.forEach(el=>{el.style.visibility='';el.querySelectorAll('.pop').forEach(b=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});if(el.classList.contains('slidein')||el.classList.contains('pntf')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});chime()},DLY*1000)}
   else if(document.querySelector('.ntf.slidein,.bub.pop,.pntf'))chime()}
  // 文字入力（操作に反応して1文字ずつ）
- if(isTyping()){TYPED=0;drawTyped()}
+ if(isTyping()){TYPED=0;PH={d:'',c:''};ST=CUR.typing.ime?buildStates(CUR.typing.ime):null;drawTyped()}
  // 再生中の動画バー
  if(sc.vid&&STEP===1&&!STATIC){const b=$('.vb'),t=$('.vt');let sec=18;every(()=>{sec=(sec+.2)%48;if(b)b.style.width=(sec/48*100)+'%';if(t)t.textContent=`0:${String(Math.floor(sec)).padStart(2,'0')}`},200)}
 }
@@ -650,17 +656,29 @@ function goFS(){if(document.fullscreenElement||document.webkitFullscreenElement)
  try{const r=(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 // ===== 操作 =====
 function show(id,step){CUR=SCREENS.find(x=>x.id===id)||SCREENS[0];STEP=Math.max(0,Math.min(step||0,CUR.steps-1));$('#idx').style.display='none';$('#scr').style.display='block';render()}
-let TYPED=0;
+let TYPED=0,PH={d:'',c:''},ST=null;
+// ローマ字入力→変換→確定（PC）／かな入力→予測変換（スマホ）
+function buildStates(segs){const S=[{d:'',c:'',v:''}];let d='';for(const g of segs){if(g.nl){d+='\n';S.push({d,c:'',v:''});continue}let c='';
+ for(const [k,r] of g.u){for(let i=1;i<r.length;i++)S.push({d,c:c+r.slice(0,i),v:''});c+=k;S.push({d,c,v:''})}
+ if(g.o!==g.k)S.push({d,c:'',v:g.o});d+=g.o;S.push({d,c:'',v:''})}return S}
 function isTyping(){return !STATIC&&CUR&&CUR.typing&&CUR.typing.step===STEP}
-function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
-function drawTyped(){const el=$(CUR.typing.el);if(!el)return;const t=CUR.typing.text;el.classList.remove('ph0');el.innerHTML=esc(t.slice(0,TYPED)).replace(/\n/g,'<br>')+'<span class="caret"></span>';if(el.scrollHeight>el.clientHeight)el.scrollTop=el.scrollHeight}
-function typeOne(){const t=CUR.typing.text;if(TYPED>=t.length)return;TYPED++;while(TYPED<t.length&&t[TYPED-1]==='\n'&&t[TYPED]==='\n')TYPED++;drawTyped()}
-function typeBack(){if(TYPED>0){TYPED--;drawTyped()}}
-function typeDone(){return TYPED>=CUR.typing.text.length}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')}
+function curState(){const ty=CUR.typing;if(ty.phone)return {d:PH.d,c:PH.c,v:''};return ST[TYPED]}
+function drawTyped(){const el=$(CUR.typing.el);if(!el)return;const s=curState();el.classList.remove('ph0');
+ el.innerHTML=esc(s.d)+(s.c?`<span class="cmp">${esc(s.c)}</span>`:'')+(s.v?`<span class="cnv">${esc(s.v)}</span>`:'')+'<span class="caret"></span>';
+ if(el.scrollHeight>el.clientHeight)el.scrollTop=el.scrollHeight;if(CUR.typing.phone)drawCand()}
+function drawCand(){let b=$('#cand');const k=$('.kbd');if(!k)return;if(!b){b=document.createElement('div');b.id='cand';k.parentNode.insertBefore(b,k)}
+ const full=CUR.typing.text,c=PH.c;const list=c?[c].concat(c.length>=2&&(PH.d+c)!==full&&full.startsWith(PH.d+c)?[full.slice(PH.d.length)]:[]).concat(c.length>=2&&'こちらこそ'.startsWith(c)&&c!=='こちらこそ'?['こちらこそ']:[]):[];
+ b.innerHTML=list.map((x,i)=>`<span data-cand="${i===0?'c':(x===full.slice(PH.d.length)?'full':'koso')}">${x}</span>`).join('')}
+function typeOne(){const ty=CUR.typing;if(ty.phone){const rest=ty.text.slice(PH.d.length+PH.c.length);if(rest)PH.c+=rest[0];else if(PH.c){PH.d+=PH.c;PH.c=''}drawTyped();return}
+ if(TYPED<ST.length-1){TYPED++;drawTyped()}}
+function typeCommit(kind){const ty=CUR.typing;if(kind==='full'){PH.d=ty.text;PH.c=''}else if(kind==='koso'){PH.d+='こちらこそ';PH.c=''}else{PH.d+=PH.c;PH.c=''}drawTyped()}
+function typeBack(){if(CUR.typing.phone){if(PH.c)PH.c=PH.c.slice(0,-1);else PH.d=PH.d.slice(0,-1);drawTyped();return}if(TYPED>0){TYPED--;drawTyped()}}
+function typeDone(){const ty=CUR.typing;if(ty.phone)return PH.d===ty.text&&!PH.c;return TYPED>=ST.length-1}
 function typeSend(){if(!typeDone())return;if(CUR.typing.press){STEP++;render();later(next,450)}else next()}
 function startTmr(){ARMED=false;later(()=>{LIT=true;next()},TMR*1000)}
 function endCall(name){clearT();const dur=($('#ctimer')||{}).textContent;const tm=(document.querySelector('.sb span')||{}).textContent||'';$('#scr').innerHTML=callEnded(name,/^\d\d:\d\d$/.test(dur||'')?dur:'',tm);sbMode();later(()=>{$('#scr').innerHTML=black();sbMode()},1800)}
-let RZ=null;addEventListener('resize',()=>{if(!CUR||$('#scr').style.display==='none'||CUR.device!=='pc')return;clearTimeout(RZ);RZ=setTimeout(()=>{const t=TYPED;render();if(isTyping()){TYPED=t;drawTyped()}},200)});
+let RZ=null;addEventListener('resize',()=>{if(!CUR||$('#scr').style.display==='none'||CUR.device!=='pc')return;clearTimeout(RZ);RZ=setTimeout(()=>{const t=TYPED,ph=PH;render();if(isTyping()){TYPED=t;PH=ph;drawTyped()}},200)});
 function next(){if(STEP<CUR.steps-1){STEP++;render()}}
 function prev(){if(STEP>0){STEP--;render()}}
 function hint(t){const h=document.createElement('div');h.className='hint';h.textContent=t;document.body.appendChild(h);setTimeout(()=>h.style.opacity=0,1800);setTimeout(()=>h.remove(),2500)}
@@ -669,7 +687,7 @@ if(!STATIC){let pt=null;
  $('#scr').addEventListener('pointerup',()=>{if(pt){clearTimeout(pt)}});
  $('#scr').addEventListener('click',e=>{goFS();if($('#idx').style.display!=='none')return;const w=innerWidth;
   if(WAIT){if(e.clientX<w*.18)prev();return}
-  if(isTyping()){const k=e.target.closest('.kbd span');if(k){k.dataset.k==='bs'?typeBack():typeOne();k.animate([{transform:'scale(1.25)',background:'#cfd5de'},{transform:'scale(1)'}],{duration:160});return}
+  if(isTyping()){const cd=e.target.closest('#cand span');if(cd){typeCommit(cd.dataset.cand);return}const k=e.target.closest('.kbd span');if(k){if(k.dataset.k==='bs')typeBack();else if(k.dataset.k==='ent'){if(PH.c)typeCommit('c')}else typeOne();k.animate([{transform:'scale(1.25)',background:'#cfd5de'},{transform:'scale(1)'}],{duration:160});return}
    if(e.target.closest('[data-act="send"]')){typeSend();return}
    if(e.clientX<w*.18){prev();return}
    if(CUR.device!=='pc')return;return}
