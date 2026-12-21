@@ -16,3 +16,11 @@ paparazzi.jpg       白黒パパラッチ写真                  G39
 mio_sensai.jpg      澪の宣材写真                        G48
 wideshow_bg.jpg     ワイドショーの映像（静止画）        G49
 echo.jpg            エコー画像（GPT生成）               G43
+av_ent_matome.jpg   「エンタメ情報まとめ」のアイコン（GPT生成）  G06
+av_mikan.jpg        「みかん」のアイコン（GPT生成）              G07
+av_yu.jpg           「ゆう」のアイコン（GPT生成）                G07
+av_drama_suki.jpg   「ドラマ好き」のアイコン（GPT生成）          G07・G30・G42
+av_aya.jpg          「あや」のアイコン（GPT生成）                G07
+av_momo.jpg         「もも」のアイコン（GPT生成）                G07
+av_geinou_flash.jpg 「芸能フラッシュNEWS」のアイコン（GPT生成）  G30
+av_rin.jpg          「りん」のアイコン（GPT生成）                G42
