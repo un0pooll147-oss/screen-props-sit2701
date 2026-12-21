@@ -334,10 +334,11 @@ function contactCard(name,tel,tm,press){return `<div class="full cont">${sb(tm,0
  <div class="cact"><div>${ic('chat',22)}メッセージ</div><div class="${press?'press':''}">${ic('phoneL',22)}電話</div><div>${ic('video',22)}ビデオ</div><div>${ic('mail',22)}メール</div></div>
  <div class="cinfo"><div><small>携帯</small><b>${tel}</b></div><div><small>メール</small><b style="color:#888">（未登録）</b></div></div>
  <div class="cinfo"><div style="color:#0a7cff">メッセージを送信</div><div style="color:#0a7cff">連絡先を共有</div><div style="color:#0a7cff">よく使う項目に追加</div></div></div></div>`}
+const LIMEAV={'浜田社長':'lime_hamada','拓海さん':'lime_takumi','桐島凪':'lime_nagi'};
 function chatScr(o){// o:{tm,name,msgs:[{me,t,time,read,anim,link}],inp,caret,kbd,date}
  const m=(o.msgs||[]).map(x=>{if(x.sep)return `<div class="dsep">${x.sep}</div>`;
   const body=x.link?`<div class="lnk ${x.anim?'bub pop':''}" style="padding:0">${photo(x.link.key,x.link.label,'height:120px')}<div class="lt">${x.link.title}</div><div class="ld">${x.link.dom}</div></div>`:`<div class="bub ${x.anim?'pop':''}">${x.t}</div>`;
-  return `<div class="mrow ${x.me?'me':'th'} ${x.anim&&!x.me?'arrive':''}">${x.me?'':av(o.name,34)}${body}<div class="meta">${x.me&&x.read?x.read+'<br>':''}${x.time||''}</div></div>`}).join('');
+  return `<div class="mrow ${x.me?'me':'th'} ${x.anim&&!x.me?'arrive':''}">${x.me?'':(LIMEAV[o.name]?avImg(o.name,34,null,LIMEAV[o.name]):av(o.name,34))}${body}<div class="meta">${x.me&&x.read?x.read+'<br>':''}${x.time||''}</div></div>`}).join('');
  const inp=o.inp?`<div class="f">${o.inp}${o.caret?'<span class="caret"></span>':''}</div>`:`<div class="f ph0">${o.caret?'<span class="caret" style="margin:0 2px 0 -2px"></span>':''}メッセージを入力</div>`;
  const K=[['g','→'],['','あ'],['','か'],['','さ'],['bs',ic('back',18)],['g',ic('undo',18)],['','た'],['','な'],['','は'],['g','空白'],['g','ABC'],['','ま'],['','や'],['','ら'],['b ent','改行'],['g',ic('globe',18)],['','゛゜'],['','わ'],['','、。?!']];
  const kb=o.kbd?`<div class="kbd" style="grid-template-columns:1fr 1.25fr 1.25fr 1.25fr 1fr;grid-auto-rows:50px;gap:7px 6px;height:auto;padding:8px 6px 10px">${K.map(k=>`<span ${k[0]==='bs'?'data-k="bs"':''}${k[0]==='b ent'?'data-k="ent"':''} class="${k[0]==='g'||k[0]==='b ent'||k[0]==='bs'?'g':''}" style="${k[0]==='b ent'?'grid-row:span 2;background:#2b7cff;color:#fff':''}">${k[1]}</span>`).join('')}</div>`:'';

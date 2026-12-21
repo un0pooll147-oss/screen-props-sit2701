@@ -24,3 +24,6 @@ av_aya.jpg          「あや」のアイコン（GPT生成）                G0
 av_momo.jpg         「もも」のアイコン（GPT生成）                G07
 av_geinou_flash.jpg 「芸能フラッシュNEWS」のアイコン（GPT生成）  G30
 av_rin.jpg          「りん」のアイコン（GPT生成）                G42
+lime_hamada.jpg     浜田社長のLIMEアイコン（GPT生成）            G04
+lime_takumi.jpg     拓海のLIMEアイコン（GPT生成）                G15・G28・G33
+lime_nagi.jpg       凪のLIMEアイコン（GPT生成）                  G14
