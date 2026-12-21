@@ -15,3 +15,4 @@ reirei_header.jpg   @reireidayoのヘッダー（GPT生成）    G37
 paparazzi.jpg       白黒パパラッチ写真                  G39
 mio_sensai.jpg      澪の宣材写真                        G48
 wideshow_bg.jpg     ワイドショーの映像（静止画）        G49
+echo.jpg            エコー画像（GPT生成）               G43
