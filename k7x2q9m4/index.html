@@ -2,10 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="props">
 <meta name="robots" content="noindex,nofollow">
 <title>嫉妬が終わるとき 劇用画面</title>
 <meta name="claude:search" content="ドラマ撮影用の劇用画面（デジタル美術）の一覧。スマホやPCに全画面で表示し、タップで着信・メッセージ受信・メール送信などの段階が進む。架空アプリのUIで、グリーンバック表示にも切り替えられる。">
@@ -30,6 +33,7 @@ body.android{font-family:Roboto,"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans
 .android .hb{width:108px;height:4px;margin-left:-54px;bottom:10px;opacity:.75}
 .top{padding-top:47px}.android .top{padding-top:32px}
 .bot{padding-bottom:28px}.android .bot{padding-bottom:22px}
+
 /* photo slots */
 .ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#b9c3cf,#8d99a8)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -212,6 +216,32 @@ body.android{font-family:Roboto,"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans
 #idx .it .tt{flex:1;font-size:14px;line-height:1.45}
 #idx .it .st{font-size:11px;color:#8f99a6;flex:none}
 .hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:6px 12px;border-radius:12px;z-index:999;pointer-events:none;transition:opacity .6s}
+.ctop{margin-top:92px}.android .ctop{margin-top:80px}
+/* 画面の低い端末（iPhone SE・ブラウザ表示）向け */
+@media (max-height:760px){
+ .ctop,.android .ctop{margin-top:58px}
+ .call .avw,.android .call .avw{margin-top:70px}
+ .cgrid{margin-top:34px;gap:16px 0}
+ .cg i{width:62px;height:62px}
+ .endb{bottom:34px;width:66px;height:66px;margin-left:-33px}
+ .cbtns{bottom:60px}
+ .pvph,.android .pvph{top:110px!important;left:6%!important;right:6%!important}
+}
+@media (max-height:620px){
+ .ctop,.android .ctop{margin-top:40px}
+ .ctop .av{width:64px!important;height:64px!important;font-size:27px!important}
+ .call .nm{font-size:24px!important;margin-top:4px}.call .sub{font-size:15px;margin-top:2px}
+ .call .avw,.android .call .avw{margin-top:48px;width:88px;height:88px}
+ .call .avw .av{width:88px!important;height:88px!important;font-size:36px!important}
+ .cgrid{margin-top:20px;gap:10px 0;padding:0 40px}
+ .cg{font-size:11px;gap:5px}.cg i{width:52px;height:52px}
+ .endb{bottom:22px;width:58px;height:58px;margin-left:-29px}
+ .cbtns{bottom:40px}.cb i{width:64px;height:64px}
+ .pvph,.android .pvph{top:92px!important;left:12%!important;right:12%!important}
+ .lock .clk{top:80px}.lock .tm{font-size:72px}
+}
+@media (max-height:760px){.rsv{height:96px!important}}
+@media (max-height:620px){#wv{height:110px!important}.rsv{height:44px!important}}
 </style>
 </head>
 <body>
@@ -228,7 +258,7 @@ let GB=Q.get('gb')==='1';let GBC='#'+(Q.get('gbc')||'00FF00');
 let SOUND=Q.get('sound')!=='0';let SBM=Q.get('sb')||'auto';
 const STATIC=!!Q.get('s')&&Q.get('play')!=='1';
 document.body.classList.add(DEV);if(STATIC)document.body.classList.add('STATIC');
-const STANDALONE=(navigator.standalone===true)||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+const STANDALONE=(navigator.standalone===true)||matchMedia('(display-mode: standalone)').matches;
 // ===== アイコン（24グリッド・線2px）=====
 const FC='fill="currentColor" stroke="none"';
 const P={
@@ -321,11 +351,11 @@ function incoming(name,sub,tm){return `<div class="full call">${sb(tm,1)}<div cl
  <div class="nm">${name}</div><div class="sub">${sub||'携帯電話'}<span class="dots"></span></div>
  <div class="cbtns"><div class="cb" data-act="decline" data-name="${name}"><i class="red">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</i>拒否</div><div class="cb" data-act="answer"><i class="grn shake">${ic('phone',32,'#fff')}</i>応答</div></div></div>`}
 function inCall(name,state,tm,opts={}){const g=[['micOff','消音'],['keypad','キーパッド'],['speaker','スピーカー'],['plus','通話を追加'],['video','ビデオ'],['user','連絡先']];
- return `<div class="full call">${sb(tm,1)}<div style="margin-top:${DEV==='android'?80:92}px;display:flex;justify-content:center">${av(name,84,'#58627a')}</div>
+ return `<div class="full call">${sb(tm,1)}<div class="ctop" style="display:flex;justify-content:center">${av(name,84,'#58627a')}</div>
  <div class="nm" style="font-size:30px">${name}</div><div class="sub" id="ctimer">${state}</div>
  <div class="cgrid">${g.map(x=>`<div class="cg ${opts.on===x[0]?'on':''}"><i>${ic(x[0],30)}</i>${x[1]}</div>`).join('')}</div>
 <div class="endb" data-act="hangup" data-name="${name}">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</div></div>`}
-function callEnded(name,dur,tm){return `<div class="full call fade">${sb(tm,1)}<div style="margin-top:${DEV==='android'?80:92}px;display:flex;justify-content:center;opacity:.55">${av(name,84,'#58627a')}</div>
+function callEnded(name,dur,tm){return `<div class="full call fade">${sb(tm,1)}<div class="ctop" style="display:flex;justify-content:center;opacity:.55">${av(name,84,'#58627a')}</div>
  <div class="nm" style="font-size:30px;opacity:.7">${name}</div><div class="sub">通話終了${dur?'　'+dur:''}</div>
  <div class="cgrid" style="opacity:.35">${[['micOff','消音'],['keypad','キーパッド'],['speaker','スピーカー'],['plus','通話を追加'],['video','ビデオ'],['user','連絡先']].map(x=>`<div class="cg"><i>${ic(x[0],30)}</i>${x[1]}</div>`).join('')}</div>
  <div class="endb" style="opacity:.35">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</div></div>`}
@@ -468,7 +498,7 @@ function searchScr(o){return `<div class="full col" style="background:#fff">${sb
 // ===== 写真ビューア =====
 function photoView(o){return `<div class="full" style="background:#000;color:#fff">${sb(o.tm,1)}<div class="top"></div>
  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px">${ic('back',24,'#fff')}<div style="text-align:center;font-size:13px;line-height:1.35"><b style="font-size:15px">${o.d1}</b><br>${o.d2}</div>${ic('more',22,'#fff')}</div>
- <div style="position:absolute;left:0;right:0;top:${DEV==='android'?150:170}px;aspect-ratio:4/5">${photo(o.key,o.label,'position:absolute;inset:0')}${o.over||''}<canvas id="draw" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>
+ <div class="pvph" style="position:absolute;left:0;right:0;top:${DEV==='android'?150:170}px;aspect-ratio:4/5">${photo(o.key,o.label,'position:absolute;inset:0')}${o.over||''}<canvas id="draw" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>
  <div style="position:absolute;left:0;right:0;bottom:${DEV==='android'?34:40}px;display:flex;justify-content:space-around">${['share','heart','info','trash'].map(n=>ic(n,26,'#fff')).join('')}</div></div>`}
 // ===== 文面（台本9.0.0稿より。「仮」は美打ちで確認）=====
 const T={
@@ -522,7 +552,7 @@ const SCREENS=[
 {id:'G12',s:'S41',who:'凪スマホ',t:'RecNote（録音アプリ）録音開始（待機→録音中）',steps:2,rec:1,r:s=>recorder({tm:'15:02',rec:s===1,t:'00:00.00',fname:'新規録音 12',list:[['新規録音 11','10月30日','0:42'],['事務所 打合せ','10月28日','12:05'],['台本 読み','10月25日','3:18'],['新規録音 8','10月20日','1:07']]})},
 {id:'G13',s:'S51',who:'拓海スマホ',t:'ヨヤクル（予約アプリ）2名でレストラン予約確定',steps:1,r:s=>`<div class="full col" style="background:#faf7f2">${sb('10:20',0)}<div class="top" style="background:#fff"></div><div class="ah" style="background:#fff">${ic('close',22)}<span class="t" style="color:#b5452f">ヨヤクル</span>${ic('share',22)}</div>
  <div style="text-align:center;padding:22px 0 14px">${ic('checkC',56,'#2fa36b',1.8)}<div style="font-size:21px;font-weight:800;margin-top:8px">ご予約が確定しました</div><div style="font-size:13px;color:#777;margin-top:4px">予約番号 YK-2610-4821</div></div>
- <div style="margin:0 16px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)">${photo('restaurant','レストランの写真<br>（GPT生成）','height:150px')}<div style="padding:14px 16px"><div style="font-size:19px;font-weight:800">リストランテ ルーチェ</div><div style="font-size:13px;color:#777;margin-top:3px">イタリアン・恵比寿</div>
+ <div style="margin:0 16px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)">${photo('restaurant','レストランの写真<br>（GPT生成）','height:150px','rsv')}<div style="padding:14px 16px"><div style="font-size:19px;font-weight:800">リストランテ ルーチェ</div><div style="font-size:13px;color:#777;margin-top:3px">イタリアン・恵比寿</div>
  ${[['calendar',jd2(11,7)+' 19:00'],['users','2名'],['utensils','シェフおまかせコース'],['user','工藤 拓海 様']].map(x=>`<div style="display:flex;gap:10px;align-items:center;margin-top:12px;font-size:16px">${ic(x[0],20,'#b5452f')}${x[1]}</div>`).join('')}</div></div>
  <div style="display:flex;gap:10px;margin:18px 16px 0"><div style="flex:1;border:1.5px solid #b5452f;color:#b5452f;border-radius:24px;padding:11px 0;text-align:center;font-weight:700">カレンダーに追加</div><div style="flex:1;background:#b5452f;color:#fff;border-radius:24px;padding:11px 0;text-align:center;font-weight:700">予約内容を共有</div></div><div class="grow"></div><div class="bot"></div></div>`},
 {id:'G14',s:'S52',who:'拓海スマホ',t:'LIME：凪から通知→開く→返信入力→送信→凪から返信→閉じる',steps:6,typing:{step:2,el:'.cin .f',text:'こちらこそありがとうございます',phone:1},r:s=>{const nm='桐島凪';const m1={t:'拓海さん、本日も撮影ありがとうございました',time:'23:09'};const m2={me:1,t:'こちらこそありがとうございます',time:'23:11',read:'既読'};const m3={t:'またお芝居について教えてください！',time:'23:11'};

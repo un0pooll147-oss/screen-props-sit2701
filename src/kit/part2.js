@@ -8,7 +8,7 @@ let GB=Q.get('gb')==='1';let GBC='#'+(Q.get('gbc')||'00FF00');
 let SOUND=Q.get('sound')!=='0';let SBM=Q.get('sb')||'auto';
 const STATIC=!!Q.get('s')&&Q.get('play')!=='1';
 document.body.classList.add(DEV);if(STATIC)document.body.classList.add('STATIC');
-const STANDALONE=(navigator.standalone===true)||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+const STANDALONE=(navigator.standalone===true)||matchMedia('(display-mode: standalone)').matches;
 // ===== アイコン（24グリッド・線2px）=====
 const FC='fill="currentColor" stroke="none"';
 const P={
@@ -101,11 +101,11 @@ function incoming(name,sub,tm){return `<div class="full call">${sb(tm,1)}<div cl
  <div class="nm">${name}</div><div class="sub">${sub||'携帯電話'}<span class="dots"></span></div>
  <div class="cbtns"><div class="cb" data-act="decline" data-name="${name}"><i class="red">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</i>拒否</div><div class="cb" data-act="answer"><i class="grn shake">${ic('phone',32,'#fff')}</i>応答</div></div></div>`}
 function inCall(name,state,tm,opts={}){const g=[['micOff','消音'],['keypad','キーパッド'],['speaker','スピーカー'],['plus','通話を追加'],['video','ビデオ'],['user','連絡先']];
- return `<div class="full call">${sb(tm,1)}<div style="margin-top:${DEV==='android'?80:92}px;display:flex;justify-content:center">${av(name,84,'#58627a')}</div>
+ return `<div class="full call">${sb(tm,1)}<div class="ctop" style="display:flex;justify-content:center">${av(name,84,'#58627a')}</div>
  <div class="nm" style="font-size:30px">${name}</div><div class="sub" id="ctimer">${state}</div>
  <div class="cgrid">${g.map(x=>`<div class="cg ${opts.on===x[0]?'on':''}"><i>${ic(x[0],30)}</i>${x[1]}</div>`).join('')}</div>
 <div class="endb" data-act="hangup" data-name="${name}">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</div></div>`}
-function callEnded(name,dur,tm){return `<div class="full call fade">${sb(tm,1)}<div style="margin-top:${DEV==='android'?80:92}px;display:flex;justify-content:center;opacity:.55">${av(name,84,'#58627a')}</div>
+function callEnded(name,dur,tm){return `<div class="full call fade">${sb(tm,1)}<div class="ctop" style="display:flex;justify-content:center;opacity:.55">${av(name,84,'#58627a')}</div>
  <div class="nm" style="font-size:30px;opacity:.7">${name}</div><div class="sub">通話終了${dur?'　'+dur:''}</div>
  <div class="cgrid" style="opacity:.35">${[['micOff','消音'],['keypad','キーパッド'],['speaker','スピーカー'],['plus','通話を追加'],['video','ビデオ'],['user','連絡先']].map(x=>`<div class="cg"><i>${ic(x[0],30)}</i>${x[1]}</div>`).join('')}</div>
  <div class="endb" style="opacity:.35">${ic('phone',32,'#fff').replace('<svg','<svg style="transform:rotate(135deg)"')}</div></div>`}

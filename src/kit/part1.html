@@ -6,6 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="props">
 <meta name="robots" content="noindex,nofollow">
 <title>嫉妬が終わるとき 劇用画面</title>
 <meta name="claude:search" content="ドラマ撮影用の劇用画面（デジタル美術）の一覧。スマホやPCに全画面で表示し、タップで着信・メッセージ受信・メール送信などの段階が進む。架空アプリのUIで、グリーンバック表示にも切り替えられる。">
@@ -30,6 +33,7 @@ body.android{font-family:Roboto,"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans
 .android .hb{width:108px;height:4px;margin-left:-54px;bottom:10px;opacity:.75}
 .top{padding-top:47px}.android .top{padding-top:32px}
 .bot{padding-bottom:28px}.android .bot{padding-bottom:22px}
+
 /* photo slots */
 .ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#b9c3cf,#8d99a8)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -212,6 +216,32 @@ body.android{font-family:Roboto,"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans
 #idx .it .tt{flex:1;font-size:14px;line-height:1.45}
 #idx .it .st{font-size:11px;color:#8f99a6;flex:none}
 .hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:6px 12px;border-radius:12px;z-index:999;pointer-events:none;transition:opacity .6s}
+.ctop{margin-top:92px}.android .ctop{margin-top:80px}
+/* 画面の低い端末（iPhone SE・ブラウザ表示）向け */
+@media (max-height:760px){
+ .ctop,.android .ctop{margin-top:58px}
+ .call .avw,.android .call .avw{margin-top:70px}
+ .cgrid{margin-top:34px;gap:16px 0}
+ .cg i{width:62px;height:62px}
+ .endb{bottom:34px;width:66px;height:66px;margin-left:-33px}
+ .cbtns{bottom:60px}
+ .pvph,.android .pvph{top:110px!important;left:6%!important;right:6%!important}
+}
+@media (max-height:620px){
+ .ctop,.android .ctop{margin-top:40px}
+ .ctop .av{width:64px!important;height:64px!important;font-size:27px!important}
+ .call .nm{font-size:24px!important;margin-top:4px}.call .sub{font-size:15px;margin-top:2px}
+ .call .avw,.android .call .avw{margin-top:48px;width:88px;height:88px}
+ .call .avw .av{width:88px!important;height:88px!important;font-size:36px!important}
+ .cgrid{margin-top:20px;gap:10px 0;padding:0 40px}
+ .cg{font-size:11px;gap:5px}.cg i{width:52px;height:52px}
+ .endb{bottom:22px;width:58px;height:58px;margin-left:-29px}
+ .cbtns{bottom:40px}.cb i{width:64px;height:64px}
+ .pvph,.android .pvph{top:92px!important;left:12%!important;right:12%!important}
+ .lock .clk{top:80px}.lock .tm{font-size:72px}
+}
+@media (max-height:760px){.rsv{height:96px!important}}
+@media (max-height:620px){#wv{height:110px!important}.rsv{height:44px!important}}
 </style>
 </head>
 <body>

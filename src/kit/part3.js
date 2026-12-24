@@ -80,5 +80,5 @@ function searchScr(o){return `<div class="full col" style="background:#fff">${sb
 // ===== 写真ビューア =====
 function photoView(o){return `<div class="full" style="background:#000;color:#fff">${sb(o.tm,1)}<div class="top"></div>
  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px">${ic('back',24,'#fff')}<div style="text-align:center;font-size:13px;line-height:1.35"><b style="font-size:15px">${o.d1}</b><br>${o.d2}</div>${ic('more',22,'#fff')}</div>
- <div style="position:absolute;left:0;right:0;top:${DEV==='android'?150:170}px;aspect-ratio:4/5">${photo(o.key,o.label,'position:absolute;inset:0')}${o.over||''}<canvas id="draw" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>
+ <div class="pvph" style="position:absolute;left:0;right:0;top:${DEV==='android'?150:170}px;aspect-ratio:4/5">${photo(o.key,o.label,'position:absolute;inset:0')}${o.over||''}<canvas id="draw" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>
  <div style="position:absolute;left:0;right:0;bottom:${DEV==='android'?34:40}px;display:flex;justify-content:space-around">${['share','heart','info','trash'].map(n=>ic(n,26,'#fff')).join('')}</div></div>`}
