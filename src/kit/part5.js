@@ -48,7 +48,7 @@ function render(){clearT();const sc=CUR;if(sc.device==='pc'){const iw=innerWidth
   const DLY=arr.some(el=>el.dataset.kind==='mail')?MTMR:NTMR;if(arr.length&&DLY>0&&!wasLit){WAIT=true;arr.forEach(el=>el.style.visibility='hidden');later(()=>{WAIT=false;arr.forEach(el=>{el.style.visibility='';el.querySelectorAll('.pop').forEach(b=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});if(el.classList.contains('slidein')||el.classList.contains('pntf')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}});chime()},DLY*1000)}
   else if(document.querySelector('.ntf.slidein,.bub.pop,.pntf'))chime()}
  // 文字入力（操作に反応して1文字ずつ）
- if(isTyping()){TYPED=0;PH={d:'',c:''};ST=CUR.typing.ime?buildStates(CUR.typing.ime):null;drawTyped()}
+ if(isTyping()){TYPED=0;PH={i:0,c:''};ST=CUR.typing.ime?buildStates(CUR.typing.ime):null;drawTyped()}
  // 再生中の動画バー
  if(sc.vid&&STEP===1&&!STATIC){const b=$('.vb'),t=$('.vt');let sec=18;every(()=>{sec=(sec+.2)%48;if(b)b.style.width=(sec/48*100)+'%';if(t)t.textContent=`0:${String(Math.floor(sec)).padStart(2,'0')}`},200)}
 }
@@ -72,25 +72,26 @@ function goFS(){if(document.fullscreenElement||document.webkitFullscreenElement)
  try{const r=(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 // ===== 操作 =====
 function show(id,step){CUR=SCREENS.find(x=>x.id===id)||SCREENS[0];STEP=Math.max(0,Math.min(step||0,CUR.steps-1));$('#idx').style.display='none';$('#scr').style.display='block';render()}
-let TYPED=0,PH={d:'',c:''},ST=null;
+let TYPED=0,PH={i:0,c:''},ST=null;
 // ローマ字入力→変換→確定（PC）／かな入力→予測変換（スマホ）
 function buildStates(segs){const S=[{d:'',c:'',v:''}];let d='';for(const g of segs){if(g.nl){d+='\n';S.push({d,c:'',v:''});continue}let c='';
  for(const [k,r] of g.u){for(let i=1;i<r.length;i++)S.push({d,c:c+r.slice(0,i),v:''});c+=k;S.push({d,c,v:''})}
  if(g.o!==g.k)S.push({d,c:'',v:g.o});d+=g.o;S.push({d,c:'',v:''})}return S}
 function isTyping(){return !STATIC&&CUR&&CUR.typing&&CUR.typing.step===STEP}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')}
-function curState(){const ty=CUR.typing;if(ty.phone)return {d:PH.d,c:PH.c,v:''};return ST[TYPED]}
+function phD(){return CUR.typing.segs.slice(0,PH.i).map(g=>g[1]).join('')}
+function curState(){const ty=CUR.typing;if(ty.phone)return {d:phD(),c:PH.c,v:''};return ST[TYPED]}
 function drawTyped(){const el=$(CUR.typing.el);if(!el)return;const s=curState();el.classList.remove('ph0');
  el.innerHTML=esc(s.d)+(s.c?`<span class="cmp">${esc(s.c)}</span>`:'')+(s.v?`<span class="cnv">${esc(s.v)}</span>`:'')+'<span class="caret"></span>';
  if(el.scrollHeight>el.clientHeight)el.scrollTop=el.scrollHeight;if(CUR.typing.phone)drawCand()}
 function drawCand(){let b=$('#cand');const k=$('.kbd');if(!k)return;if(!b){b=document.createElement('div');b.id='cand';k.parentNode.insertBefore(b,k)}
- const full=CUR.typing.text,c=PH.c;const list=c?[c].concat(c.length>=2&&(PH.d+c)!==full&&full.startsWith(PH.d+c)?[full.slice(PH.d.length)]:[]).concat(c.length>=2&&'こちらこそ'.startsWith(c)&&c!=='こちらこそ'?['こちらこそ']:[]):[];
- b.innerHTML=list.map((x,i)=>`<span data-cand="${i===0?'c':(x===full.slice(PH.d.length)?'full':'koso')}">${x}</span>`).join('')}
-function typeOne(){const ty=CUR.typing;if(ty.phone){const rest=ty.text.slice(PH.d.length+PH.c.length);if(rest)PH.c+=rest[0];else if(PH.c){PH.d+=PH.c;PH.c=''}drawTyped();return}
+ const c=PH.c,g=CUR.typing.segs[PH.i];const list=[];if(c){list.push(['c',c]);if(c.length>=2){if(g[1]!==c)list.push(['seg',g[1]]);const rest=CUR.typing.text.slice(phD().length);if(rest!==g[1])list.push(['full',rest])}}
+ b.innerHTML=list.map(x=>`<span data-cand="${x[0]}">${x[1]}</span>`).join('')}
+function typeOne(){const ty=CUR.typing;if(ty.phone){const g=ty.segs[PH.i];if(!g)return;if(PH.c.length<g[0].length)PH.c+=g[0][PH.c.length];else{PH.i++;PH.c='';const n=ty.segs[PH.i];if(n)PH.c=n[0][0]}drawTyped();return}
  if(TYPED<ST.length-1){TYPED++;drawTyped()}}
-function typeCommit(kind){const ty=CUR.typing;if(kind==='full'){PH.d=ty.text;PH.c=''}else if(kind==='koso'){PH.d+='こちらこそ';PH.c=''}else{PH.d+=PH.c;PH.c=''}drawTyped()}
-function typeBack(){if(CUR.typing.phone){if(PH.c)PH.c=PH.c.slice(0,-1);else PH.d=PH.d.slice(0,-1);drawTyped();return}if(TYPED>0){TYPED--;drawTyped()}}
-function typeDone(){const ty=CUR.typing;if(ty.phone)return PH.d===ty.text&&!PH.c;return TYPED>=ST.length-1}
+function typeCommit(kind){const ty=CUR.typing,g=ty.segs[PH.i];if(!g)return;if(kind==='full')PH={i:ty.segs.length,c:''};else if(kind==='seg'||PH.c===g[0])PH={i:PH.i+1,c:''};drawTyped()}
+function typeBack(){if(CUR.typing.phone){if(PH.c)PH.c=PH.c.slice(0,-1);else if(PH.i>0){PH.i--;PH.c=CUR.typing.segs[PH.i][0].slice(0,-1)}drawTyped();return}if(TYPED>0){TYPED--;drawTyped()}}
+function typeDone(){const ty=CUR.typing;if(ty.phone)return PH.i>=ty.segs.length;return TYPED>=ST.length-1}
 function typeSend(){if(!typeDone())return;if(CUR.typing.press){STEP++;render();later(next,450)}else next()}
 function startTmr(){ARMED=false;later(()=>{LIT=true;next()},TMR*1000)}
 function endCall(name){clearT();const dur=($('#ctimer')||{}).textContent;const tm=(document.querySelector('.sb span')||{}).textContent||'';$('#scr').innerHTML=callEnded(name,/^\d\d:\d\d$/.test(dur||'')?dur:'',tm);sbMode();later(()=>{$('#scr').innerHTML=black();sbMode()},1800)}
@@ -129,7 +130,7 @@ function index(){$('#scr').style.display='none';const I=$('#idx');I.style.displa
  <div class="opt">通知が届くまで ${[0,3,5,10,15,20,30].map(n=>bt('ntmr',n,n?n+'秒後':'すぐ',NTMR===n)).join('')}<span style="display:inline-flex;align-items:center;gap:4px">その他<input id="ntmrc" type="number" min="1" max="600" inputmode="numeric" value="${[0,3,5,10,15,20,30].includes(NTMR)?'':NTMR}" style="width:64px;font-size:16px;border-radius:12px;border:1px solid #39414e;background:#222833;color:#fff;padding:5px 8px">秒</span></div>
  <div class="opt">メールが届くまで（PC） ${[0,3,5,10,15,20,30].map(n=>bt('mtmr',n,n?n+'秒後':'すぐ',MTMR===n)).join('')}<span style="display:inline-flex;align-items:center;gap:4px">その他<input id="mtmrc" type="number" min="1" max="600" inputmode="numeric" value="${[0,3,5,10,15,20,30].includes(MTMR)?'':MTMR}" style="width:64px;font-size:16px;border-radius:12px;border:1px solid #39414e;background:#222833;color:#fff;padding:5px 8px">秒</span></div>
  <div class="opt">タイマー開始 ${bt('tmode','open','画面を開いたとき',TMODE==='open')}${bt('tmode','tap','黒画面をタップしたとき',TMODE==='tap')}</div>
- <div class="note" style="padding-top:0">点灯タイマーは黒画面から始まる画面（着信・通知）に効きます。通知タイマーは、画面を表示してからスマホの通知・LIMEの新着が届くまでの秒数です。メールのタイマーは、PCのカレンダー画面（G09）を表示してから和田のメール通知が届くまでの秒数です。黒画面から点灯した直後の通知は、点灯と同時に出ます。タイマー中は黒画面をタップしても進みません（左端タップで戻る、上端長押しで一覧）。入力する画面（G03・G09・G14）は、スマホはキーボードのキーをタップ、PCはキーボードのどのキーを押しても1文字ずつ入ります。入力し終わったら送信ボタン（PCはEnterでも可）で送信。着信画面は「応答」で通話中へ、「拒否」や通話中の赤いボタンで通話終了→画面オフになります。</div>
+ <div class="note" style="padding-top:0">点灯タイマーは黒画面から始まる画面（着信・通知）に効きます。通知タイマーは、画面を表示してからスマホの通知・LIMEの新着が届くまでの秒数です。メールのタイマーは、PCのカレンダー画面（G09）を表示してから和田のメール通知が届くまでの秒数です。黒画面から点灯した直後の通知は、点灯と同時に出ます。タイマー中は黒画面をタップしても進みません（左端タップで戻る、上端長押しで一覧）。入力する画面（G03・G09・G14・G15）は、スマホはキーボードのキーをタップ、PCはキーボードのどのキーを押しても1文字ずつ入ります。入力し終わったら送信ボタン（PCはEnterでも可）で送信。着信画面は「応答」で通話中へ、「拒否」や通話中の赤いボタンで通話終了→画面オフになります。</div>
  <div class="opt">画面上の時計 ${bt('sb','auto','自動',SBM==='auto')}${bt('sb','on','劇用を表示',SBM==='on')}${bt('sb','off','隠す',SBM==='off')}</div>
  ${SCREENS.map(s=>`<div class="it" data-id="${s.id}"><span class="id">${s.id}</span><span class="tt"><b>${s.s}</b> ${s.who}｜${s.t}</span><span class="st">${s.device==='pc'?'横長':'縦'} ${s.steps}段階</span></div>`).join('')}<div style="height:40px"></div>`;
  I.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;if(k==='device'){document.body.classList.remove(DEV);DEV=v;document.body.classList.add(DEV)}if(k==='gb')GB=v==='1';if(k==='sound')SOUND=v==='1';if(k==='sb')SBM=v;if(k==='tmr'){TMR=+v;lsset('tmr',v)}if(k==='tmode'){TMODE=v;lsset('tmode',v)}if(k==='ntmr'){NTMR=+v;lsset('ntmr',v)}if(k==='mtmr'){MTMR=+v;lsset('mtmr',v)}index()});
