@@ -1,6 +1,6 @@
 // ===== 日付ヘルパー（曜日は実際のカレンダーで計算）=====
 const YR=2026;const WD='日月火水木金土';
-function wd(m,d,y){return WD[new Date(y||YR,m-1,d).getDay()]}
+function wd(m,d,y){return WD[new Date(y||(m<=5?YR+1:YR),m-1,d).getDay()]}
 function jdate(m,d){return `${m}月${d}日 ${wd(m,d)}曜日`}
 function jd2(m,d){return `${m}月${d}日（${wd(m,d)}）`}
 const TEL={hamada:'090-3847-2165',takumi:'080-6219-5073'};
