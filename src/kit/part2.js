@@ -1,7 +1,7 @@
 // ===== 設定（URLパラメータ・ハッシュ）=====
 const Q=new URLSearchParams(location.search);
 (function(){const h=decodeURIComponent(location.hash.replace('#',''));if(!h)return;
- h.split(/[-&]/).forEach((p,i)=>{if(i===0&&/^G\d+/i.test(p)){Q.set('s',p.toUpperCase());return}
+ h.split(/[-&]/).forEach((p,i)=>{if(i===0&&/^G\d+/i.test(p)){Q.set('s','G'+p.slice(1).toLowerCase());return}
   if(p==='ios'||p==='android')Q.set('device',p);else if(p==='gb')Q.set('gb','1');else if(/^\d+$/.test(p))Q.set('step',String(+p-1));else if(p==='play')Q.set('play','1')})})();
 let DEV=Q.get('device')||(/Android/i.test(navigator.userAgent)?'android':'ios');
 let GB=Q.get('gb')==='1';let GBC='#'+(Q.get('gbc')||'00FF00');
