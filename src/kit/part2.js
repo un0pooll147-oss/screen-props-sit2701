@@ -135,7 +135,7 @@ function tsBottom(){return `<div style="position:absolute;left:0;right:0;bottom:
 function vidBox(key,label,playing,pct,t){return `<div class="vid">${photo(key,label,'position:absolute;inset:0')}${playing?'':`<div class="pl">${ic('play',28,'#fff')}</div>`}
  <div class="ctl">${ic(playing?'pause':'play',16,'#fff')}<span class="vt">${t||'0:00'}</span><div class="bar"><i class="vb" style="width:${pct||0}%"></i></div><span>0:48</span>${ic('speaker',16,'#fff')}</div></div>`}
 // ===== 記事（スマホ）=====
-const MIRROR=`<span class="mirror">週刊ミラーズ<small>ONLINE</small></span>`;
+const MIRROR=`<span class="mirror">週刊フロンティア<small>ONLINE</small></span>`;
 const NWAVE=`<span class="wave-logo">NEWS WAVE</span>`;
 function phoneArticle(o){// o:{tm,site,dom,cat,h1,meta,photo,cap,paras,quote}
  const br=`<div class="brw" style="${DEV==='android'?'':'position:absolute;left:0;right:0;bottom:0;padding-bottom:30px'}">${DEV==='android'?'':''}<div class="url">${ic('lock',13)}${o.dom}</div>${DEV==='android'?'':`<div class="nav">${ic('back',22)}${ic('chevR',22,'#bbb')}${ic('share',22)}${ic('bookmark',22)}${ic('tabs',22)}</div>`}</div>`;
